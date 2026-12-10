@@ -217,6 +217,11 @@ h3 {
   background: var(--blue);
 }
 
+.file-meta {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 /* Sections */
 
 .section {

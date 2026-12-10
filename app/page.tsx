@@ -1,5 +1,10 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import Intro from "./Intro";
 import { education, languages, profile, projects, skills } from "./content";
+
+// Read at build time, so the label stays correct when the CV file changes.
+const cvSizeKb = Math.round(statSync(join(process.cwd(), "public", profile.cv)).size / 1024);
 
 export default function Home() {
   const [featured, ...others] = projects;
@@ -23,7 +28,9 @@ export default function Home() {
         <Intro />
         <nav className="contact" aria-label="Contact">
           <a className="button" href={`mailto:${profile.email}`}>Email me</a>
-          <a href={profile.cv} download>Download CV</a>
+          <a href={profile.cv} download>
+            Download CV <span className="file-meta">(PDF, {cvSizeKb} KB)</span>
+          </a>
           <a href={profile.github}>GitHub</a>
           <a href={profile.linkedin}>LinkedIn</a>
         </nav>
