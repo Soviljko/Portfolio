@@ -6,30 +6,13 @@ export const profile = {
   github: "https://github.com/Soviljko",
   linkedin: "https://www.linkedin.com/in/ognjen-sovilj",
   cv: "/Ognjen_Sovilj_CV.pdf",
+  siteRepo: "https://github.com/Soviljko/Portfolio",
 };
 
-export type Claim = {
-  text: string;
-  note: string;
-  project: string;
-};
-
-export const introClaims: Claim[] = [
-  {
-    text: "I build complete applications, from the database to the interface.",
-    note: "Gym Tracker: an Angular frontend, an ASP.NET Core API and a MySQL database.",
-    project: "gym-tracker",
-  },
-  {
-    text: "I keep the structure clean and test what I build.",
-    note: "Budget Tracker API: tests for every feature, and data rules enforced in the database.",
-    project: "budget-tracker",
-  },
-  {
-    text: "When my software gives an answer, you can check where it came from.",
-    note: "DocCite: every quote shown in the answer exists on the cited page of the document.",
-    project: "doccite",
-  },
+export const intro = [
+  "I build complete applications, from the database to the interface.",
+  "I keep the structure clean and test what I build.",
+  "When my software gives an answer, you can check where it came from.",
 ];
 
 export type Project = {
@@ -39,6 +22,7 @@ export type Project = {
   details: string[];
   stack: string;
   repo: string;
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
@@ -68,6 +52,12 @@ export const projects: Project[] = [
     ],
     stack: "ASP.NET Core (.NET 9), Entity Framework Core, MySQL, JWT, Angular 21, Docker Compose, xUnit",
     repo: "https://github.com/Soviljko/gym-tracker",
+    image: {
+      src: "/images/gym-tracker.webp",
+      alt: "Gym Tracker table of logged workouts, with date, type, duration, calories, intensity, fatigue and notes",
+      width: 1200,
+      height: 750,
+    },
   },
   {
     id: "budget-tracker",
@@ -81,6 +71,12 @@ export const projects: Project[] = [
     ],
     stack: "Python, FastAPI, Pydantic v2, SQLAlchemy 2, SQLite, pytest, Ruff",
     repo: "https://github.com/Soviljko/budget-tracker",
+    image: {
+      src: "/images/budget-tracker.webp",
+      alt: "Swagger documentation of the Budget Tracker API, listing the category and transaction endpoints",
+      width: 1200,
+      height: 739,
+    },
   },
   {
     id: "ai-regulation",
